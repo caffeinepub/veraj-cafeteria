@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────
+   VERAJ CAFETERIA — Dark fast-food theme
+   Primary: Fiery Red | Accent: Orange | Highlight: Amber/Yellow
+   Font Display: Cabinet Grotesk | Body: Outfit
+   ────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Dark fast-food theme — near-black base */
+    --background: 0.09 0 0;
+    --foreground: 0.96 0 0;
+
+    --card: 0.13 0 0;
+    --card-foreground: 0.96 0 0;
+
+    --popover: 0.15 0 0;
+    --popover-foreground: 0.96 0 0;
+
+    /* Red primary */
+    --primary: 0.56 0.22 25;
+    --primary-foreground: 0.99 0 0;
+
+    /* Orange secondary */
+    --secondary: 0.62 0.19 44;
+    --secondary-foreground: 0.99 0 0;
+
+    --muted: 0.18 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    /* Amber accent */
+    --accent: 0.82 0.18 80;
+    --accent-foreground: 0.1 0 0;
+
+    --destructive: 0.55 0.23 20;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.2 0 0;
+    --ring: 0.56 0.22 25;
+
+    /* Chart colors */
+    --chart-1: 0.56 0.22 25;
+    --chart-2: 0.62 0.19 44;
+    --chart-3: 0.82 0.18 80;
+    --chart-4: 0.45 0.15 200;
+    --chart-5: 0.65 0.2 140;
+
+    --sidebar: 0.1 0 0;
+    --sidebar-foreground: 0.96 0 0;
+    --sidebar-primary: 0.56 0.22 25;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.96 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.56 0.22 25;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.1 0 0);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.56 0.22 25);
+  border-radius: 9999px;
+}
+
+/* ── Section heading accent ── */
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  background: linear-gradient(90deg, oklch(0.56 0.22 25), oklch(0.62 0.19 44));
+  margin-top: 0.5rem;
+  border-radius: 9999px;
+}
+
+.section-heading-center::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  background: linear-gradient(90deg, oklch(0.56 0.22 25), oklch(0.62 0.19 44));
+  margin: 0.5rem auto 0;
+  border-radius: 9999px;
+}
+
+/* ── Hero slider fade ── */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-slide-enter {
+  animation: heroFadeIn 0.9s ease forwards;
+}
+
+/* ── Card hover lift ── */
+.card-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 20px 40px oklch(0.56 0.22 25 / 0.15),
+    0 8px 16px oklch(0 0 0 / 0.5);
+}
+
+/* ── Noise grain overlay ── */
+.grain-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* ── Glow buttons ── */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 0.3s,
+    transform 0.2s;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 22px oklch(0.56 0.22 25 / 0.5);
+  transform: translateY(-1px);
+}
+.btn-glow:active {
+  transform: translateY(0);
+}
+
+/* ── Star rating ── */
+.star-filled {
+  color: oklch(0.82 0.18 80);
+}
+.star-empty {
+  color: oklch(0.3 0 0);
+}
+
+/* ── Gallery lightbox ── */
+.lightbox-backdrop {
+  backdrop-filter: blur(12px);
+}
